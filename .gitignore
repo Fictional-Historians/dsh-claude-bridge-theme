@@ -1,0 +1,28 @@
+# Local runtime / user data (never commit)
+data/
+claude-home/
+app/
+backups/
+logs/
+*.log
+*.dpapi
+*.tmp
+.dsh-workbench.json
+.install-root
+secrets/
+node_modules/
+pnpm/
+app.pending/
+app.update-*
+*.asar
+*.exe
+*.dll
+*.node
+*.pdb
+*.tgz
+
+# Secrets / local config
+.env
+.env.*
+*.key
+*.pem

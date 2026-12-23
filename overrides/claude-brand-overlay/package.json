@@ -1,0 +1,23 @@
+{
+  "name": "claude-brand-overlay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local display-only Claude branding overlay for the Claude theme: title and sidebar wordmark.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}
