@@ -163,6 +163,7 @@ npm install -g @anthropic-ai/claude-code
 | 问题 | 模板中的处理 |
 |---|---|
 | 登录态/账号数据互相污染 | 独立的 `data\` 与 `claude-home\`，启动脚本清理外部环境变量并显式隔离 |
+| 纯对话预设联网/MCP 被拦截 | chat 预设的 `tool-registry-native` 白名单在 `web_search` / `web_fetch` 之外加入 `claude_tool`，避免 Claude Code 桥接的工具调用被 DSH 判定为 unknown tool |
 | 与原版 DSH 冲突 | 安装前检测已有 DSH 程序目录和 `.dsh` 存在性，默认全新独立目录；目标非空且不是本模板安装目录时直接拒绝覆盖 |
 | 继承环境变量污染 | 启动脚本清空所有 `DSH_*` / `ELECTRON_*` / `ANTHROPIC_*` / `CLAUDE_*` / `DEEPSEEK_*`，强制独立 `DSH_HOME`、`--user-data-dir`、profile、`CLAUDE_CONFIG_DIR` |
 | 固定端口占用冲突 | DSH Desktop 使用 `--host 127.0.0.1 --port 0` 由系统分配随机回环端口，且启动时清空 `DSH_PORT` / `DSH_WEB_PORT` |
