@@ -124,10 +124,10 @@ npm install -g @anthropic-ai/claude-code
 │  │  └──────────────────────┘   └──────────────────────────────┘                    │  │
 │  │  ┌──────────────────────┐   ┌──────────────────────────────┐                    │  │
 │  │  │ dsh-theme-claude     │   │ claude-brand-overlay（品牌层）│                    │  │
-│  │  │ 主题 1.3.9            │   └──────────────────────────────┘                    │  │
+│  │  │ 主题 1.4.0            │   └──────────────────────────────┘                    │  │
 │  │  └──────────────────────┘                                                        │  │
 │  │  ┌──────────────────────┐   ┌──────────────────────────────┐                    │  │
-│  │  │ dshmarket 1.88.8     │   │ MCP: fetch / searxng / context7│（用户自行配置）    │  │
+│  │  │ dshmarket 1.89.1     │   │ MCP: fetch / searxng / context7│（用户自行配置）    │  │
 │  │  └──────────────────────┘   └──────────────────────────────┘                    │  │
 │  └───────────────────────────────────────────────────────────────────────────────┘  │
 │                                                                                      │
@@ -165,6 +165,8 @@ npm install -g @anthropic-ai/claude-code
 | 登录态/账号数据互相污染 | 独立的 `data\` 与 `claude-home\`，启动脚本清理外部环境变量并显式隔离 |
 | 更新辅助脚本随主进程退出被终止 | 通过 `cmd.exe /c start "" /b powershell.exe ...` 启动独立更新辅助进程，并先把更新包装到临时目录，再切换 app 并重启 |
 | 纯对话预设联网/MCP 被拦截 | chat 预设的 `tool-registry-native` 白名单在 `web_search` / `web_fetch` 之外加入 `claude_tool`，避免 Claude Code 桥接的工具调用被 DSH 判定为 unknown tool |
+| DSH 0.4 升级后 Claude 主题变回白色 | 主题固定为兼容 DSH 0.4 的 `dsh-theme-claude@1.4.0` |
+| DSH 0.4 下插件市场/小鲸鱼挂件被判定不兼容 | `dshmarket` 升级到 `1.89.1`；安装脚本为 `dsh-villager-widget@0.5.1` 写入 exact-version 兼容豁免 |
 | 与原版 DSH 冲突 | 安装前检测已有 DSH 程序目录和 `.dsh` 存在性，默认全新独立目录；目标非空且不是本模板安装目录时直接拒绝覆盖 |
 | 继承环境变量污染 | 启动脚本清空所有 `DSH_*` / `ELECTRON_*` / `ANTHROPIC_*` / `CLAUDE_*` / `DEEPSEEK_*`，强制独立 `DSH_HOME`、`--user-data-dir`、profile、`CLAUDE_CONFIG_DIR` |
 | 固定端口占用冲突 | DSH Desktop 使用 `--host 127.0.0.1 --port 0` 由系统分配随机回环端口，且启动时清空 `DSH_PORT` / `DSH_WEB_PORT` |
@@ -184,14 +186,14 @@ npm install -g @anthropic-ai/claude-code
 
 | 组件 | 版本 | 来源 / 安装方式 |
 |---|---|---|
-| DeepSeek Harness Desktop | `0.3.0-rc.4`（并验证了到 `0.3.0-rc.5` 的本地更新流程） | 用户自行安装官方 DSH，install.ps1 仅从本机复制 |
+| DeepSeek Harness Desktop | `0.4.0-rc.1` | 用户自行安装官方 DSH，install.ps1 仅从本机复制 |
 | Electron 运行时 | `44.11.5`（随 DSH，不打包） | 随官方 DSH |
 | Node.js | DSH 内置 `24.22.3`；脚本验证 `26.13.0` | 用户安装 Node.js 22+ |
 | Claude Code CLI | `2.1.353` | 用户全局安装 `@anthropic-ai/claude-code`，不打包 |
 | `dsh-plugin-claude` | `0.1.2` | GitHub Release：`Tavlo-dsh/tavlo-plugins-claude`，SHA-256 `e024196bad1f29d952f41d7641727767092ebead3c6be3aa5760b56a3de69e62` |
-| `dsh-theme-claude` | `1.3.9` | npm：`dsh-theme-claude`（`HelloGUOSHIJUN/dsh-claude-theme`），SHA-256 `bf44d93ad26c798de227d317dc62e0943f1cc58dad234fca4523c1892d9ca81d` |
-| `dshmarket`（dsh-market） | `1.88.8` | npm：`dshmarket`（`dsh-market/dsh-market`），SHA-256 `54d567236caea2c1ff67b0afca5e31f8a90460e5fb5e18c2cdf60b9ae879c99d` |
-| 可选插件（验证过，不默认安装） | `dsh-villager-widget 0.5.1` | npm：`dsh-villager-widget`（`Fictional-Historians/dsh-villager-widget`） |
+| `dsh-theme-claude` | `1.4.0` | npm：`dsh-theme-claude`（`HelloGUOSHIJUN/dsh-claude-theme`），SHA-256 `c9d9e0c82e351d0aa707c35dec756afa9ce9f6165e8ffe3109f8c6a8aa42a6fd` |
+| `dshmarket`（dsh-market） | `1.89.1` | npm：`dshmarket`（`dsh-market/dsh-market`），SHA-256 `2a8e08eeb53251b7546e2c8d6b113eda5aaf399e850460c8c521a11bdacbe712` |
+| `dsh-villager-widget`（小鲸鱼/村民挂件） | `0.5.1` | npm：`dsh-villager-widget`（`Fictional-Historians/dsh-villager-widget`），SHA-256 `9805696ef9405d856dd9e5db0b414c4f261b048d537877f2637017df1d207b33`；DSH 0.4 安装脚本自动写入 exact-version 兼容豁免 |
 | MCP 服务 | `fetch` / `searxng` / `context7` | 本机 Claude 配置，模板不包含配置值；由用户按需自行配置 |
 | Claude Skills | `algorithmic-art`、`brand-guidelines`、`canvas-design`、`code-review`、`create-project`、`doc-coauthoring`、`doc-writer`、`docx`、`frontend-design`、`internal-comms`、`mcp-builder`、`pdf`、`pptx`、`skill-creator`、`slack-gif-creator`、`theme-factory`、`web-artifacts-builder`、`webapp-testing`、`xlsx` | 来自 Claude Code 官方技能/插件，模板不打包；由用户本机 Claude Code 管理 |
 
@@ -240,7 +242,7 @@ npm install -g @anthropic-ai/claude-code
 profile 的 `pnpm-workspace.yaml` 会写入隔离 `storeDir`，确保插件安装使用同一 store。旧 profile 可检查该文件是否存在 `storeDir`。
 
 **Q: 支持哪些版本？**
-本机验证基线为 DSH Desktop `0.3.0-rc.4` / Electron `44.11.5` / Claude Code CLI `2.1.353`，并验证了到 DSH `0.3.0-rc.5` 的本地更新路径。其他版本可能需要调整 `scripts/patch-app.cjs` 的匹配模式。
+本机验证基线为 DSH Desktop `0.4.0-rc.1` / Electron `44.11.5` / Claude Code CLI `2.1.353`。其他 DSH 版本可能需要调整 `scripts/patch-app.cjs` 的匹配模式（模板会拒绝非 0.4.x 的 DSH 源）。
 
 **Q: 仓库为什么没有 exe / asar / 插件二进制？**
 出于许可、安全和隐私原因，模板只在用户本机通过官方来源下载并校验固定版本，再由本地脚本重新生成补丁；仓库不打包官方程序或任何个人数据。
@@ -260,8 +262,9 @@ project:
     shell: isolated copy of official DeepSeek Harness Desktop (Electron)
     bridge: dsh-plugin-claude 0.1.2 -> local Claude Code CLI
     brain: DeepSeek API Anthropic-compatible endpoint + optional MCP/Skills
-    theme: dsh-theme-claude 1.3.9 + local claude-brand-overlay
-    marketplace: dshmarket 1.88.8 (optional)
+    theme: dsh-theme-claude 1.4.0 + local claude-brand-overlay
+    marketplace: dshmarket 1.89.1
+    widget: dsh-villager-widget 0.5.1 (exact-version exemption on DSH 0.4)
   isolation:
     DSH_HOME: <install-root>/data
     electron_user_data_dir: <install-root>/data/electron

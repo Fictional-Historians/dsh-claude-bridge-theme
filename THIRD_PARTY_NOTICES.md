@@ -8,8 +8,9 @@ user's own machine during installation, subject to their respective licenses.
 |---|---|---|---|
 | DeepSeek Harness Desktop | Official DeepSeek Harness distribution | DeepSeek's own terms | No (copied from user's local installation by `install.ps1`) |
 | `dsh-plugin-claude` 0.1.2 | https://github.com/Tavlo-dsh/tavlo-plugins-claude ; release asset `v0.1.2/dsh-plugin-claude-0.1.2.tgz` | MIT (per package manifest) | No (downloaded and SHA-256 verified at install time) |
-| `dsh-theme-claude` 1.3.9 | https://github.com/HelloGUOSHIJUN/dsh-claude-theme ; npm package `dsh-theme-claude` | MIT (per package manifest) | No (downloaded and SHA-256 verified at install time) |
-| `dshmarket` (dsh-market) 1.88.8 | https://github.com/dsh-market/dsh-market ; npm package `dshmarket` | MIT (per package manifest) | No (downloaded and SHA-256 verified at install time) |
+| `dsh-theme-claude` 1.4.0 | https://github.com/HelloGUOSHIJUN/dsh-claude-theme ; npm package `dsh-theme-claude` | MIT (per package manifest) | No (downloaded and SHA-256 verified at install time) |
+| `dshmarket` (dsh-market) 1.89.1 | https://github.com/dsh-market/dsh-market ; npm package `dshmarket` | MIT (per package manifest) | No (downloaded and SHA-256 verified at install time) |
+| `dsh-villager-widget` 0.5.1 | https://github.com/Fictional-Historians/dsh-villager-widget ; npm package `dsh-villager-widget` | MIT (per package manifest) | No (downloaded and SHA-256 verified at install time) |
 | Claude Code CLI | Anthropic | Anthropic's terms | No (installed separately by the user) |
 | Node.js | https://nodejs.org/ | Node.js license | No |
 | 7-Zip / 7za | https://www.7-zip.org/ | GNU LGPL / 7-Zip license | No (system copy used; user installs 7-Zip) |
