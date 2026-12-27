@@ -118,7 +118,7 @@ if (!s.includes('function __cu(')) {
     'function __cu(u) {',
     '\tconst p = u.installerPath;',
     '\tif (!p) throw new Error("local update: installer missing");',
-    '\tconst c = spawn("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", ' + selfUpdateJs + ', "-Installer", p, "-ProcessId", String(process.pid)], { stdio: "ignore", windowsHide: true });',
+    '\tconst c = spawn("cmd.exe", ["/c", "start", "", "/b", "powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-File", ' + selfUpdateJs + ', "-Installer", p, "-ProcessId", String(process.pid)], { stdio: "ignore", windowsHide: true });',
     '\tif (!c.pid) throw new Error("local update: helper failed to start");',
     '\tc.on("error", () => {});',
     '\tc.unref();',
