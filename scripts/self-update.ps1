@@ -79,7 +79,24 @@ try {
 
   if (-not $NoRestart) {
     Write-Log 'update installed; launching isolated DSH via silent launcher'
-    Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\wscript.exe') -ArgumentList ('"' + (Join-Path $Root 'launch-hidden.vbs') + '"') -WindowStyle Hidden
+    try {
+      $launchVbs = Join-Path $Root 'launch-hidden.vbs'
+      Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\wscript.exe') -ArgumentList ('"' + $launchVbs + '"') -WindowStyle Hidden
+      Start-Sleep -Seconds 8
+      $prefix = ($Target.TrimEnd('\') + '\').ToLowerInvariant()
+      $started = Get-CimInstance Win32_Process -Filter "Name = 'DeepSeek Harness.exe'" -ErrorAction SilentlyContinue | Where-Object {
+        $_.ExecutablePath -and $_.ExecutablePath.ToLowerInvariant().StartsWith($prefix)
+      }
+      if (-not $started) {
+        Write-Log 'silent launcher did not start app within 8s; falling back to direct start-claude.ps1'
+        $startPs1 = Join-Path $Root 'start-claude.ps1'
+        Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe') -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $startPs1 + '"') -WindowStyle Hidden
+      } else {
+        Write-Log 'DSH application process detected after restart'
+      }
+    } catch {
+      Write-Log ('restart launch error: ' + $_.Exception.Message)
+    }
   }
   Write-Log 'update completed successfully'
 } catch {
